@@ -1,0 +1,196 @@
+.page {
+  padding-top: calc(var(--nav-h) + var(--ticker-h));
+  position: relative;
+  z-index: 1;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+
+.header {
+  margin-bottom: 48px;
+}
+
+.sectionLabel {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--silver);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+/* ── FEATURE CARDS ───────────────────────────────────── */
+.featGrid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+  gap: 2px;
+  margin-bottom: 80px;
+}
+
+.featCard {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 26px 22px 22px 26px;
+  overflow: hidden;
+  transition: background 0.25s, border-color 0.25s;
+}
+
+.featCardHov {
+  background: var(--card2);
+  border-color: var(--border2);
+}
+
+.sideBar {
+  position: absolute;
+  left: 0;
+  top: 0;
+  bottom: 0;
+  width: 2px;
+  background: var(--teal);
+  transform: scaleY(0);
+  transform-origin: bottom;
+  transition: transform 0.35s ease;
+}
+
+.featCardHov .sideBar { transform: scaleY(1); }
+
+.featTop {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 16px;
+}
+
+.emoji {
+  font-size: 1.5rem;
+  line-height: 1;
+}
+
+.statusPill {
+  font-family: var(--mono);
+  font-size: 0.58rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  padding: 3px 8px;
+  border-radius: 999px;
+  border: 1px solid;
+}
+
+.statusDev {
+  border-color: var(--teal2);
+  color: var(--teal);
+  background: var(--teal-dim);
+}
+
+.statusPlan {
+  border-color: var(--border2);
+  color: var(--text2);
+  background: transparent;
+}
+
+.featTitle {
+  font-family: var(--ui);
+  font-size: 0.92rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 8px;
+}
+
+.featDesc {
+  font-size: 0.78rem;
+  color: var(--silver);
+  line-height: 1.7;
+}
+
+/* ── SPONSORS ─────────────────────────────────────────── */
+.sponsorsSection {}
+
+.sponsorsTitle {
+  font-family: var(--display);
+  font-size: clamp(1.8rem, 3.5vw, 2.8rem);
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 36px;
+}
+
+.sponsorsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+  margin-bottom: 24px;
+}
+
+.sponsorTile {
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 28px 24px;
+  transition: background 0.25s, border-color 0.25s;
+  cursor: default;
+}
+
+.sponsorTileHov {
+  background: var(--card2);
+  border-color: var(--border2);
+}
+
+.sponsorName {
+  font-family: var(--ui);
+  font-size: 0.9rem;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 5px;
+  transition: color 0.2s;
+}
+
+.sponsorTileHov .sponsorName { color: var(--teal); }
+
+.sponsorSub {
+  font-family: var(--mono);
+  font-size: 0.62rem;
+  letter-spacing: 0.08em;
+  text-transform: uppercase;
+  color: var(--text2);
+}
+
+.sponsorCta {
+  font-size: 0.82rem;
+  color: var(--silver);
+  margin-top: 20px;
+}
+
+.sponsorLink {
+  color: var(--teal);
+  font-weight: 500;
+  transition: color 0.2s;
+}
+
+.sponsorLink:hover { color: var(--silver2); }
+
+@media (max-width: 768px) {
+  .sponsorsGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 480px) {
+  .featGrid { grid-template-columns: 1fr; }
+  .sponsorsGrid { grid-template-columns: 1fr; }
+}

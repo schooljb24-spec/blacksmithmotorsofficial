@@ -1,0 +1,186 @@
+.page {
+  padding-top: calc(var(--nav-h) + var(--ticker-h));
+  position: relative;
+  z-index: 1;
+}
+
+.inner {
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 60px 24px 80px;
+}
+
+.header {
+  margin-bottom: 48px;
+}
+
+.sectionLabel {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--teal);
+  margin-bottom: 12px;
+}
+
+.title {
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 5vw, 4rem);
+  color: var(--text);
+  line-height: 1;
+  margin-bottom: 16px;
+}
+
+.subtitle {
+  font-size: 0.9rem;
+  color: var(--silver);
+  max-width: 480px;
+  line-height: 1.7;
+}
+
+/* ── PLATFORM CARDS ──────────────────────────────────── */
+.platGrid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 2px;
+  margin-bottom: 60px;
+}
+
+.platCard {
+  position: relative;
+  background: var(--card);
+  border: 1px solid var(--border);
+  padding: 28px 24px 24px;
+  overflow: hidden;
+  transition: background 0.25s, border-color 0.25s;
+  display: flex;
+  flex-direction: column;
+  gap: 0;
+  text-decoration: none;
+  cursor: pointer;
+}
+
+.platCardHov {
+  background: var(--card2);
+  border-color: var(--border2);
+}
+
+.platBottom {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  height: 2px;
+  background: var(--accent, var(--teal));
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.4s ease;
+}
+
+.platCardHov .platBottom { transform: scaleX(1); }
+
+.platIcon {
+  color: var(--silver);
+  margin-bottom: 16px;
+  transition: color 0.2s;
+}
+
+.platCardHov .platIcon { color: var(--accent, var(--teal)); }
+
+.platName {
+  font-family: var(--ui);
+  font-size: 1rem;
+  font-weight: 700;
+  margin-bottom: 4px;
+  letter-spacing: 0.01em;
+}
+
+.platHandle {
+  font-family: var(--mono);
+  font-size: 0.65rem;
+  color: var(--text2);
+  letter-spacing: 0.06em;
+  margin-bottom: 14px;
+}
+
+.platDesc {
+  font-size: 0.78rem;
+  color: var(--silver);
+  line-height: 1.7;
+  flex: 1;
+  margin-bottom: 20px;
+}
+
+.platFollowers {
+  font-family: var(--mono);
+  font-size: 0.7rem;
+}
+
+.platFollowNum {
+  color: var(--teal);
+  font-weight: 500;
+}
+
+.platFollowLabel {
+  color: var(--text2);
+}
+
+/* ── POSTS GRID ──────────────────────────────────────── */
+.postsSection {
+  margin-top: 20px;
+}
+
+.postsHeader {
+  margin-bottom: 20px;
+}
+
+.postsGrid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 2px;
+}
+
+.post {
+  position: relative;
+  aspect-ratio: 1;
+  background: var(--card);
+  border: 1px solid var(--border);
+  overflow: hidden;
+  cursor: pointer;
+}
+
+.postBg {
+  position: absolute;
+  inset: 0;
+  transition: opacity 0.3s;
+}
+
+.postOverlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(8,9,12,0.7);
+  display: flex;
+  align-items: flex-end;
+  padding: 14px;
+  opacity: 0;
+  transition: opacity 0.3s;
+}
+
+.postHov .postOverlay { opacity: 1; }
+.postHov .postBg { opacity: 1.4; }
+
+.postLabel {
+  font-family: var(--ui);
+  font-size: 0.75rem;
+  color: var(--text);
+  line-height: 1.4;
+}
+
+@media (max-width: 900px) {
+  .platGrid { grid-template-columns: repeat(2, 1fr); }
+}
+
+@media (max-width: 560px) {
+  .platGrid { grid-template-columns: 1fr; }
+  .postsGrid { grid-template-columns: repeat(2, 1fr); }
+}
